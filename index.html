@@ -2,244 +2,421 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Joseph Elton P. Estilo · Game Developer</title>
   <meta name="description" content="Portfolio of Joseph Elton P. Estilo, BSIT Game Development student at UPHSD Las Piñas. Unity, Roblox (Luau) and C# developer. Programmer on Panglaw, featured at PGDX 2026.">
+  <meta name="theme-color" content="#0a0d0e">
   <meta property="og:title" content="Joseph Elton P. Estilo · Game Developer">
   <meta property="og:description" content="Unity, Roblox and C# developer. Programmer on Panglaw, featured at PGDX 2026.">
   <meta property="og:image" content="https://sephhsephh.github.io/assets/img/alamat-defense.jpg">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230b0e14'/><path d='M4 4h3v6a2 2 0 0 1-4 0' fill='none' stroke='%2337f0b4' stroke-width='2'/><path d='M13 4H9v8h4M9 8h3' fill='none' stroke='%23ffb547' stroke-width='2'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23c3121e'/><text x='16' y='24' font-size='22' text-anchor='middle' fill='%23fbe9e4' font-family='serif' font-weight='700'>道</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <!-- shared SVG filters -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="rough-edge"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+      <filter id="rough-line"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+    </defs>
+  </svg>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="logo" aria-label="Home"><span>J</span><span>E</span></a>
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="#featured">Featured</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn-sm" href="assets/files/Joseph-Estilo-Resume.pdf" download>Résumé ↓</a>
+  <!-- INTRO: press any key -->
+  <div id="intro" class="intro" hidden>
+    <div class="half a"></div><div class="half b"></div>
+    <div class="cut"></div>
+    <div class="intro-inner">
+      <div class="intro-seal seal" lang="ja" aria-hidden="true">道</div>
+      <p class="intro-name">Joseph Elton P. Estilo</p>
+      <p class="haiku"><span>Silver grass bending —</span><span>one line of code at a time,</span><span>the blade finds its edge.</span></p>
+      <p class="press">Press any key</p>
     </div>
-  </header>
+    <button type="button" class="skip-intro">Skip ›</button>
+  </div>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">BSIT · Game Development · UPHSD Las Piñas</p>
-          <h1>Joseph Elton<br><span class="accent">P. Estilo</span></h1>
-          <p class="lead">Game developer and programmer. I build games in <strong>Unity</strong> and <strong>Roblox</strong>, and tools in <strong>C#</strong>. I was a programmer on <strong>Panglaw</strong>, featured at <strong>PGDX 2026</strong>.</p>
-          <div class="cta">
-            <a class="btn" href="#projects">View projects</a>
-            <a class="btn btn-ghost" href="assets/files/Joseph-Estilo-Resume.pdf" download>Download résumé</a>
-          </div>
-          <p class="status"><span class="dot"></span> Open for OJT / practicum · Game Developer / Programmer Intern</p>
-        </div>
+  <!-- KATANA CUT transition -->
+  <div id="slash" class="slash" aria-hidden="true"><div class="half a"></div><div class="half b"></div><div class="cut"></div></div>
 
-        <aside class="stat-card" aria-label="Player card">
-          <div class="stat-head">
-            <div class="avatar" aria-hidden="true">JE</div>
-            <div>
-              <p class="pixel">PLAYER 1</p>
-              <p class="stat-name">Joseph Estilo</p>
-              <p class="muted">Class: Game Programmer</p>
-            </div>
-          </div>
-          <dl class="stats">
-            <div><dt>Level</dt><dd>4th year</dd></div>
-            <div><dt>Guild</dt><dd>CCS · BSIT-GD</dd></div>
-            <div><dt>Base</dt><dd>Imus, Cavite</dd></div>
-            <div><dt>Main</dt><dd>Unity · Luau · C#</dd></div>
-          </dl>
-          <div class="xp">
-            <div class="xp-label"><span class="pixel">OJT QUEST</span><span>0 / 480 hrs</span></div>
-            <div class="xp-bar"><span style="width:2%"></span></div>
-          </div>
-        </aside>
-      </div>
-    </section>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="mono-fx" aria-hidden="true"></div>
 
-    <!-- FEATURED -->
-    <section id="featured" class="section">
-      <div class="wrap">
-        <h2 class="section-title"><span class="pixel">01</span> Featured</h2>
-        <article class="feature reveal">
-          <!-- To add a real image: replace this div with <img class="thumb" src="assets/img/panglaw.jpg" alt="Panglaw screenshot"> -->
-          <div class="thumb ph ph-panglaw" role="img" aria-label="Panglaw screenshot placeholder"><span>PANGLAW</span><small>screenshot coming soon</small></div>
-          <div class="feature-body">
-            <span class="badge">★ Featured at PGDX 2026</span>
-            <h3>Panglaw</h3>
-            <p class="meta">Unity · C# · Programmer · 5-person team (2 developers, 3 creatives)</p>
-            <p>A 2D story-driven psychological platformer. I was one of the two developers on the team and handled the game's programming. Panglaw was featured at PGDX 2026.</p>
-            <ul class="tags"><li>Unity</li><li>C#</li><li>2D Platformer</li><li>Narrative</li></ul>
-          </div>
-        </article>
-      </div>
-    </section>
+  <div id="app">
+    <a class="skip" href="#featured">Skip to content</a>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="wrap">
-        <h2 class="section-title"><span class="pixel">02</span> Projects</h2>
-        <div class="grid">
-          <article class="card reveal">
-            <img class="thumb" src="assets/img/alamat-defense.jpg" alt="Alamat Defense: a unit's upgrade panel during a match on Apolaki's Sun Terraces" loading="lazy">
-            <div class="card-body">
-              <h3>Alamat Defense</h3>
-              <p class="meta">Roblox · Luau · Capstone project</p>
-              <p>A tower defense game inspired by Philippine mythology. It has separate lobby and match places, unit summoning, upgrades and stage progression.</p>
-              <ul class="tags"><li>Roblox Studio</li><li>Luau</li><li>Tower Defense</li></ul>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <!-- Replace with <img class="thumb" src="assets/img/pets-have-jobs.jpg" alt="..."> -->
-            <div class="thumb ph ph-pets" role="img" aria-label="Pets Have Jobs screenshot placeholder"><span>PETS HAVE JOBS?!</span><small>screenshot coming soon</small></div>
-            <div class="card-body">
-              <h3>Pets Have Jobs?!</h3>
-              <p class="meta">Roblox · Luau · Blender</p>
-              <p>A multiplayer office tycoon game for 8 players, built on 35 server services and 43 client controllers. The 3D pets and props are generated with Blender Python scripts.</p>
-              <ul class="tags"><li>Luau</li><li>Blender</li><li>Tycoon</li></ul>
-              <a class="link" href="https://www.roblox.com/games/95588776488361/Pets-Have-Jobs" target="_blank" rel="noopener">Play on Roblox →</a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="thumb ph ph-pluriox" role="img" aria-label="Pluriox screenshot placeholder"><span>PLURIOX</span><small>screenshot coming soon</small></div>
-            <div class="card-body">
-              <h3>Pluriox</h3>
-              <p class="meta">C# · WPF · .NET 10</p>
-              <p>A Windows desktop app that runs several Roblox clients at once, each on its own account, with auto-reconnect, per-game join actions and window tiling.</p>
-              <ul class="tags"><li>C#</li><li>WPF</li><li>Desktop</li></ul>
-              <a class="link" href="https://github.com/sephhsephh/pluriox" target="_blank" rel="noopener">View on GitHub →</a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="thumb ph ph-lumina" role="img" aria-label="LuminaAI screenshot placeholder"><span>LUMINA AI</span><small>screenshot coming soon</small></div>
-            <div class="card-body">
-              <h3>LuminaAI</h3>
-              <p class="meta">HTML · CSS · JavaScript · Next.js · HCI final project</p>
-              <p>An AI chat web app, made of a landing site and a separate Next.js/TypeScript API deployed on Vercel.</p>
-              <ul class="tags"><li>Web</li><li>Next.js</li><li>TypeScript</li></ul>
-              <a class="link" href="https://github.com/sephhsephh/LuminaAI" target="_blank" rel="noopener">View on GitHub →</a>
-            </div>
-          </article>
-        </div>
-
-        <details class="more reveal">
-          <summary>More school projects</summary>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a href="#title" class="tb-brand"><span class="seal" lang="ja" aria-hidden="true">道</span><span>J. Estilo</span></a>
+        <nav aria-label="Sections">
           <ul>
-            <li><strong>Smart Inventory Management System</strong> · PHP, MySQL</li>
-            <li><strong>POS and Inventory Management System</strong> · VB.NET</li>
-            <li><strong>Sales System</strong> (2nd-year DBMS midterm) · VB.NET, SQL</li>
-            <li><strong>Employee Shift and Attendance Logging System</strong> · VB.NET</li>
-            <li><strong>Web projects</strong>: Nike, Kawasaki, DISHCover, Autobrew · HTML, CSS, JavaScript</li>
+            <li><a href="#featured">Legend</a></li>
+            <li><a href="#projects">Chronicles</a></li>
+            <li><a href="#experience">Path</a></li>
+            <li><a href="#skills">Techniques</a></li>
+            <li><a href="#contact">Letter</a></li>
           </ul>
-          <a class="link" href="https://github.com/sephhsephh?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub →</a>
-        </details>
+        </nav>
+        <a href="#title" class="tb-menu">Menu</a>
+        <a class="btn" href="assets/files/Joseph-Estilo-Resume.pdf" download>Résumé</a>
       </div>
-    </section>
+    </header>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="wrap">
-        <h2 class="section-title"><span class="pixel">03</span> Experience</h2>
-        <ol class="timeline">
-          <li class="reveal">
-            <p class="when">2023 – Present</p>
-            <h3>Freelance Roblox Game Developer</h3>
-            <p class="meta">Self-employed · Client commissions · Remote</p>
-            <ul>
-              <li>Build complete Roblox games and features for clients, from gameplay and UI to maps and polish.</li>
-              <li>Write gameplay, UI and server logic in Luau; build maps and model 3D assets in Roblox Studio and Blender.</li>
-            </ul>
-          </li>
-          <li class="reveal">
-            <p class="when">May 2025 – Nov 2026</p>
-            <h3>Computer Technician (Part-time)</h3>
-            <p class="meta">DC Gaming Computer Setups · Imus Branch</p>
-            <ul>
-              <li>Assembled and optimized high-performance computer systems for a wide range of customer needs.</li>
-              <li>Troubleshot and resolved hardware and software problems; gave customers technical guidance and product recommendations.</li>
-              <li>Maintained inventory records and generated daily sales reports.</li>
-            </ul>
-          </li>
-        </ol>
-      </div>
-    </section>
+    <main>
+      <!-- ============ TITLE SCREEN ============ -->
+      <section id="title" class="title" aria-label="Title screen">
+        <div class="scene" aria-hidden="true">
+          <canvas class="layer" id="sky"></canvas>
+          <svg class="mountains" viewBox="0 0 1600 400" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a49" stop-opacity="0"/><stop offset="1" stop-color="#3b4a49" stop-opacity=".55"/></linearGradient>
+            </defs>
+            <path class="far" d="M0 250 C60 236 90 214 140 208 C190 202 210 232 260 220 C320 205 330 152 390 146 C450 140 470 190 520 178 C570 166 590 112 650 118 C710 124 720 196 790 190 C860 184 880 150 940 156 C1000 162 1010 222 1080 214 C1150 206 1170 128 1240 124 C1310 120 1330 196 1400 192 C1470 188 1500 168 1600 200 L1600 400 L0 400Z"/>
+            <path class="near" d="M0 318 C140 286 260 300 380 280 C500 260 600 300 720 292 C840 284 920 254 1040 262 C1160 270 1240 306 1360 296 C1480 286 1540 290 1600 300 L1600 400 L0 400Z"/>
+            <rect width="1600" height="400" fill="url(#mist)"/>
+          </svg>
+          <canvas class="layer" id="grassBack"></canvas>
 
-    <!-- SKILLS + EDUCATION -->
-    <section id="skills" class="section">
-      <div class="wrap two-col">
-        <div>
-          <h2 class="section-title"><span class="pixel">04</span> Skills</h2>
-          <div class="skill-group reveal">
-            <h3>Game development</h3>
-            <ul class="chips"><li>Unity (C#)</li><li>Roblox Studio (Luau)</li><li>Blender</li></ul>
+          <div class="katana" id="katana">
+            <svg viewBox="0 0 80 900">
+              <defs>
+                <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#47535a"/><stop offset=".35" stop-color="#8b9a9f"/><stop offset=".62" stop-color="#d4dde0"/><stop offset=".82" stop-color="#f4f8f8"/><stop offset="1" stop-color="#aebbbf"/></linearGradient>
+                <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#5e441a"/><stop offset=".5" stop-color="#d9b46c"/><stop offset="1" stop-color="#6e5020"/></linearGradient>
+                <linearGradient id="ito" x1="0" x2="1"><stop offset="0" stop-color="#0c0d0f"/><stop offset=".5" stop-color="#22262b"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+                <linearGradient id="same" x1="0" x2="1"><stop offset="0" stop-color="#bdb6a6"/><stop offset=".5" stop-color="#ece6d7"/><stop offset="1" stop-color="#bdb6a6"/></linearGradient>
+                <linearGradient id="glintGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <clipPath id="bladeClip"><path d="M31 276 C30 500 29 720 26 900 L42 900 C45 720 47 500 48 276 Z"/></clipPath>
+              </defs>
+              <!-- blade -->
+              <path d="M31 276 C30 500 29 720 26 900 L42 900 C45 720 47 500 48 276 Z" fill="url(#steel)"/>
+              <path d="M37 276 C36.5 500 35.5 720 33 900" stroke="#2c363b" stroke-opacity=".55" stroke-width=".8" fill="none"/>
+              <g transform="skewX(-0.47)" clip-path="url(#bladeClip)">
+                <path class="hamon" d="M47 290 q-3 9 0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18 t0 18" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.4"/>
+              </g>
+              <path d="M48 276 C47 500 45 720 42 900" stroke="#fff" stroke-opacity=".9" stroke-width=".9" fill="none"/>
+              <g clip-path="url(#bladeClip)"><rect class="glint" x="0" y="-160" width="80" height="160" fill="url(#glintGrad)"/></g>
+              <!-- habaki, tsuba, fuchi -->
+              <path d="M30 256 L50 256 L49 279 L31 279 Z" fill="url(#gold)"/>
+              <ellipse cx="40" cy="252" rx="37" ry="9.5" fill="#0d0e0f" stroke="url(#gold)" stroke-width="1.4"/>
+              <ellipse cx="40" cy="249" rx="37" ry="8.5" fill="#1d1f21"/>
+              <ellipse cx="25" cy="249" rx="4.5" ry="1.8" fill="#050505"/><ellipse cx="55" cy="249" rx="4.5" ry="1.8" fill="#050505"/>
+              <rect x="24" y="228" width="32" height="13" rx="2" fill="url(#gold)"/>
+              <!-- tsuka -->
+              <rect x="24" y="14" width="32" height="216" rx="6" fill="url(#ito)"/>
+              <g fill="url(#same)">
+                <polygon points="40,22 50,31 40,40 30,31"/><polygon points="40,43 50,52 40,61 30,52"/><polygon points="40,64 50,73 40,82 30,73"/>
+                <polygon points="40,85 50,94 40,103 30,94"/><polygon points="40,106 50,115 40,124 30,115"/><polygon points="40,127 50,136 40,145 30,136"/>
+                <polygon points="40,148 50,157 40,166 30,157"/><polygon points="40,169 50,178 40,187 30,178"/><polygon points="40,190 50,199 40,208 30,199"/>
+              </g>
+              <g stroke="#3a3f45" stroke-width="1" opacity=".7">
+                <path d="M30 41.5 L50 41.5 M30 62.5 L50 62.5 M30 83.5 L50 83.5 M30 104.5 L50 104.5 M30 125.5 L50 125.5 M30 146.5 L50 146.5 M30 167.5 L50 167.5 M30 188.5 L50 188.5"/>
+              </g>
+              <path d="M52 108 q5 6 0 14 q-3 -7 0 -14z" fill="url(#gold)"/>
+              <rect x="23" y="4" width="34" height="16" rx="5" fill="#16171a" stroke="url(#gold)" stroke-width=".9"/>
+              <!-- ribbon (animated by JS) -->
+              <path id="ribbon2" fill="#7e0c14" d="M54 200 L120 260 L118 266 L54 206Z"/>
+              <path id="ribbon" fill="#c3121e" d="M54 194 L140 250 L137 258 L54 202Z"/>
+              <circle cx="55" cy="199" r="5" fill="#a10f19"/>
+            </svg>
           </div>
-          <div class="skill-group reveal">
-            <h3>Programming</h3>
-            <ul class="chips"><li>C#</li><li>Luau</li><li>JavaScript</li><li>TypeScript</li><li>PHP</li><li>Java</li><li>VB.NET</li><li>HTML / CSS</li><li>MySQL</li></ul>
+
+          <canvas class="layer" id="grassFront"></canvas>
+          <canvas class="layer" id="weather"></canvas>
+          <div class="layer flash" id="flash"></div>
+          <div class="layer vignette"></div>
+        </div>
+
+        <div class="title-ui">
+          <div class="brand">
+            <span class="seal seal-lg" lang="ja" aria-hidden="true">道</span>
+            <div>
+              <p class="brand-jp" lang="ja">ジョセフ・エスティーロ</p>
+              <h1>Joseph Elton<br>P. Estilo</h1>
+              <p class="brand-sub">Game Developer · Programmer</p>
+            </div>
           </div>
-          <div class="skill-group reveal">
-            <h3>Tools &amp; hardware</h3>
-            <ul class="chips"><li>Git &amp; GitHub</li><li>.NET / WPF</li><li>Next.js</li><li>VS Code</li><li>PC assembly &amp; troubleshooting</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Languages</h3>
-            <ul class="chips"><li>English</li><li>Filipino</li></ul>
+
+          <nav class="menu" aria-label="Main menu">
+            <svg class="brush" viewBox="0 0 420 64" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="brushGrad" x1="0" x2="1"><stop offset="0" stop-color="#8e0d16"/><stop offset=".5" stop-color="#c3121e"/><stop offset=".85" stop-color="#c3121e" stop-opacity=".85"/><stop offset="1" stop-color="#c3121e" stop-opacity="0"/></linearGradient>
+                <filter id="brushRough" x="-5%" y="-40%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.32" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+              </defs>
+              <g filter="url(#brushRough)">
+                <path d="M8 34 C26 14 80 12 140 15 L330 17 C380 19 410 24 416 31 C410 40 380 46 330 47 L120 50 C60 52 16 50 8 34 Z" fill="url(#brushGrad)"/>
+                <path d="M30 21 L390 24 M22 45 L350 42 M60 33 L404 31 M90 27 L300 28" stroke="#000" stroke-opacity=".28" stroke-width="1.6" fill="none"/>
+              </g>
+            </svg>
+            <ul>
+              <li style="--i:0"><a data-item href="#featured"><span class="mi-jp" lang="ja" aria-hidden="true">旅</span><span class="mi">Begin Journey</span></a></li>
+              <li style="--i:1"><a data-item href="#projects"><span class="mi-jp" lang="ja" aria-hidden="true">記</span><span class="mi">Chronicles</span></a></li>
+              <li style="--i:2"><a data-item href="#experience"><span class="mi-jp" lang="ja" aria-hidden="true">道</span><span class="mi">The Path</span></a></li>
+              <li style="--i:3"><a data-item href="#skills"><span class="mi-jp" lang="ja" aria-hidden="true">技</span><span class="mi">Techniques</span></a></li>
+              <li style="--i:4"><a data-item href="#contact"><span class="mi-jp" lang="ja" aria-hidden="true">文</span><span class="mi">Send a Letter</span></a></li>
+              <li style="--i:5"><a data-item href="assets/files/Joseph-Estilo-Resume.pdf" download><span class="mi-jp" lang="ja" aria-hidden="true">巻</span><span class="mi">Résumé Scroll</span></a></li>
+              <li style="--i:6"><button data-item type="button" id="openOptions"><span class="mi-jp" lang="ja" aria-hidden="true">設</span><span class="mi">Options</span></button></li>
+              <li style="--i:7"><span class="disabled" aria-disabled="true"><span class="mi-jp" lang="ja" aria-hidden="true">続</span><span class="mi">Continue · OJT 0 / 480 hrs</span></span></li>
+            </ul>
+          </nav>
+
+          <p class="tagline-vert" lang="ja">一太刀、一行のコード</p>
+
+          <div class="hud-bottom">
+            <span class="keys"><kbd>↑</kbd><kbd>↓</kbd> Select&nbsp;&nbsp;<kbd>Enter</kbd> Confirm</span>
+            <span class="ver">BSIT-GD · UPHSD Las Piñas · Open for OJT</span>
           </div>
         </div>
-        <div>
-          <h2 class="section-title"><span class="pixel">05</span> Education</h2>
-          <div class="edu reveal">
-            <p class="when">2023 – 2027 (expected)</p>
-            <h3>University of Perpetual Help System DALTA – Las Piñas</h3>
-            <p>BS Information Technology, major in Game Development<br><span class="muted">College of Computer Studies · 4th year</span></p>
+      </section>
+
+      <!-- ============ CHAPTER I: LEGEND ============ -->
+      <section id="featured" class="chapter" data-kanji="哀">
+        <div class="wrap">
+          <header class="ch-head">
+            <p class="ch-num" lang="ja">第一章 <span>· Chapter I</span></p>
+            <h2>The <em>Legend</em></h2>
+            <svg class="ch-stroke" viewBox="0 0 340 22" aria-hidden="true"><path pathLength="1" d="M4 14 C60 6 140 4 200 9 S300 16 336 8"/></svg>
+            <p class="ch-lede">A game that made it to the stage of PGDX 2026.</p>
+          </header>
+
+          <article class="legend">
+            <!-- To use a real image: replace this div with <img class="legend-img" src="assets/img/panglaw.jpg" alt="Panglaw screenshot"> and keep the stamp -->
+            <div class="legend-art ph" data-glyph="哀" role="img" aria-label="Panglaw artwork placeholder">
+              <span class="stamp" aria-hidden="true">PGDX<br>2026</span>
+            </div>
+            <div class="legend-body ink">
+              <p class="eyebrow">Featured at PGDX 2026</p>
+              <h3>Panglaw</h3>
+              <p class="meta">Unity · C# · Programmer · 5-person team (2 developers, 3 creatives)</p>
+              <p>A 2D story-driven psychological platformer. I was one of the two developers on the team and handled the game's programming. Panglaw was featured at PGDX 2026.</p>
+              <ul class="tags"><li>Unity</li><li>C#</li><li>2D Platformer</li><li>Narrative</li></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ CHAPTER II: CHRONICLES ============ -->
+      <section id="projects" class="chapter" data-kanji="記">
+        <div class="wrap">
+          <header class="ch-head">
+            <p class="ch-num" lang="ja">第二章 <span>· Chapter II</span></p>
+            <h2>Chronicles</h2>
+            <svg class="ch-stroke" viewBox="0 0 340 22" aria-hidden="true"><path pathLength="1" d="M4 12 C70 4 150 8 210 10 S290 14 336 6"/></svg>
+            <p class="ch-lede">Games and tools forged along the way.</p>
+          </header>
+
+          <div class="chronicles">
+            <article class="card reveal">
+              <div class="card-art">
+                <span class="card-no" lang="ja">壱</span>
+                <img src="assets/img/alamat-defense.jpg" alt="Alamat Defense: a unit's upgrade panel during a match on Apolaki's Sun Terraces" loading="lazy">
+              </div>
+              <div class="card-body">
+                <h3>Alamat Defense</h3>
+                <p class="meta">Roblox · Luau · Capstone project</p>
+                <p>A tower defense game inspired by Philippine mythology. It has separate lobby and match places, unit summoning, upgrades and stage progression.</p>
+                <ul class="tags"><li>Roblox Studio</li><li>Luau</li><li>Tower Defense</li></ul>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-art">
+                <span class="card-no" lang="ja">弐</span>
+                <!-- Replace with <img src="assets/img/pets-have-jobs.jpg" alt="..."> -->
+                <div class="ph" data-glyph="職" role="img" aria-label="Pets Have Jobs placeholder"></div>
+              </div>
+              <div class="card-body">
+                <h3>Pets Have Jobs?!</h3>
+                <p class="meta">Roblox · Luau · Blender</p>
+                <p>A multiplayer office tycoon game for 8 players, built on 35 server services and 43 client controllers. The 3D pets and props are generated with Blender Python scripts.</p>
+                <ul class="tags"><li>Luau</li><li>Blender</li><li>Tycoon</li></ul>
+                <a class="link" href="https://www.roblox.com/games/95588776488361/Pets-Have-Jobs" target="_blank" rel="noopener">Play on Roblox <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-art">
+                <span class="card-no" lang="ja">参</span>
+                <div class="ph" data-glyph="多" role="img" aria-label="Pluriox placeholder"></div>
+              </div>
+              <div class="card-body">
+                <h3>Pluriox</h3>
+                <p class="meta">C# · WPF · .NET 10</p>
+                <p>A Windows desktop app that runs several Roblox clients at once, each on its own account, with auto-reconnect, per-game join actions and window tiling.</p>
+                <ul class="tags"><li>C#</li><li>WPF</li><li>Desktop</li></ul>
+                <a class="link" href="https://github.com/sephhsephh/pluriox" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-art">
+                <span class="card-no" lang="ja">肆</span>
+                <div class="ph" data-glyph="光" role="img" aria-label="LuminaAI placeholder"></div>
+              </div>
+              <div class="card-body">
+                <h3>LuminaAI</h3>
+                <p class="meta">HTML · CSS · JavaScript · Next.js · HCI final project</p>
+                <p>An AI chat web app, made of a landing site and a separate Next.js/TypeScript API deployed on Vercel.</p>
+                <ul class="tags"><li>Web</li><li>Next.js</li><li>TypeScript</li></ul>
+                <a class="link" href="https://github.com/sephhsephh/LuminaAI" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
           </div>
-          <div class="edu reveal">
-            <p class="when">2017 – 2023</p>
-            <h3>University of Perpetual Help System DALTA – Molino</h3>
-            <p>Junior and Senior High School<br><span class="muted">STEM strand</span></p>
+
+          <details class="more reveal">
+            <summary><span lang="ja" aria-hidden="true">他</span> More school projects</summary>
+            <ul>
+              <li><strong>Smart Inventory Management System</strong> · PHP, MySQL</li>
+              <li><strong>POS and Inventory Management System</strong> · VB.NET</li>
+              <li><strong>Sales System</strong> (2nd-year DBMS midterm) · VB.NET, SQL</li>
+              <li><strong>Employee Shift and Attendance Logging System</strong> · VB.NET</li>
+              <li><strong>Web projects</strong>: Nike, Kawasaki, DISHCover, Autobrew · HTML, CSS, JavaScript</li>
+            </ul>
+            <a class="link" href="https://github.com/sephhsephh?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub <span aria-hidden="true">→</span></a>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ CHAPTER III: THE PATH ============ -->
+      <section id="experience" class="chapter" data-kanji="道">
+        <div class="wrap">
+          <header class="ch-head">
+            <p class="ch-num" lang="ja">第三章 <span>· Chapter III</span></p>
+            <h2>The <em>Path</em></h2>
+            <svg class="ch-stroke" viewBox="0 0 340 22" aria-hidden="true"><path pathLength="1" d="M4 10 C80 16 160 4 230 8 S310 14 336 9"/></svg>
+            <p class="ch-lede">Where I've trained, and what I've built for others.</p>
+          </header>
+
+          <div class="path">
+            <svg class="path-svg" viewBox="0 0 24 1000" preserveAspectRatio="none" aria-hidden="true">
+              <path class="path-track" pathLength="1" d="M12 0 C2 120 22 260 12 380 S2 640 12 760 S22 920 12 1000"/>
+              <path class="path-progress" pathLength="1" d="M12 0 C2 120 22 260 12 380 S2 640 12 760 S22 920 12 1000"/>
+            </svg>
+            <article class="step reveal">
+              <span class="step-node" lang="ja" aria-hidden="true">一</span>
+              <p class="when">2023 – Present</p>
+              <h3>Freelance Roblox Game Developer</h3>
+              <p class="meta">Self-employed · Client commissions · Remote</p>
+              <ul>
+                <li>Build complete Roblox games and features for clients, from gameplay and UI to maps and polish.</li>
+                <li>Write gameplay, UI and server logic in Luau; build maps and model 3D assets in Roblox Studio and Blender.</li>
+              </ul>
+            </article>
+            <article class="step reveal">
+              <span class="step-node" lang="ja" aria-hidden="true">二</span>
+              <p class="when">May 2025 – Nov 2026</p>
+              <h3>Computer Technician <em>(Part-time)</em></h3>
+              <p class="meta">DC Gaming Computer Setups · Imus Branch</p>
+              <ul>
+                <li>Assembled and optimized high-performance computer systems for a wide range of customer needs.</li>
+                <li>Troubleshot and resolved hardware and software problems; gave customers technical guidance and product recommendations.</li>
+                <li>Maintained inventory records and generated daily sales reports.</li>
+              </ul>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <div class="wrap">
-        <h2 class="section-title"><span class="pixel">06</span> Contact</h2>
-        <p class="lead">I'm looking for an OJT placement as a game developer or programmer intern. Send me an email and I'll reply.</p>
-        <ul class="contact-list">
-          <li><span class="pixel">MAIL</span><a href="mailto:estilojoseph@gmail.com">estilojoseph@gmail.com</a></li>
-          <li><span class="pixel">SCHOOL</span><a href="mailto:josephelton.estilo@perpetual.edu.ph">josephelton.estilo@perpetual.edu.ph</a></li>
-          <li><span class="pixel">LINKEDIN</span><a href="https://www.linkedin.com/in/joseph-estilo-03aa2a288/" target="_blank" rel="noopener">joseph-estilo</a></li>
-          <li><span class="pixel">GITHUB</span><a href="https://github.com/sephhsephh" target="_blank" rel="noopener">sephhsephh</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
+      <!-- ============ CHAPTER IV: TECHNIQUES ============ -->
+      <section id="skills" class="chapter" data-kanji="技">
+        <div class="wrap">
+          <header class="ch-head">
+            <p class="ch-num" lang="ja">第四章 <span>· Chapter IV</span></p>
+            <h2>Techniques</h2>
+            <svg class="ch-stroke" viewBox="0 0 340 22" aria-hidden="true"><path pathLength="1" d="M4 13 C70 5 160 9 220 7 S300 12 336 10"/></svg>
+            <p class="ch-lede">The tools I reach for.</p>
+          </header>
+          <div class="techniques">
+            <div class="tech reveal" style="--d:0s">
+              <span class="tech-k" lang="ja" aria-hidden="true">遊</span>
+              <h3>Game Development</h3>
+              <ul><li>Unity (C#)</li><li>Roblox Studio (Luau)</li><li>Blender</li></ul>
+            </div>
+            <div class="tech reveal" style="--d:.1s">
+              <span class="tech-k" lang="ja" aria-hidden="true">術</span>
+              <h3>Programming</h3>
+              <ul><li>C# · Luau</li><li>JavaScript · TypeScript</li><li>PHP · MySQL</li><li>Java · VB.NET</li><li>HTML / CSS</li></ul>
+            </div>
+            <div class="tech reveal" style="--d:.2s">
+              <span class="tech-k" lang="ja" aria-hidden="true">匠</span>
+              <h3>Tools &amp; Hardware</h3>
+              <ul><li>Git &amp; GitHub</li><li>.NET / WPF</li><li>Next.js</li><li>VS Code</li><li>PC assembly &amp; troubleshooting</li></ul>
+            </div>
+            <div class="tech reveal" style="--d:.3s">
+              <span class="tech-k" lang="ja" aria-hidden="true">言</span>
+              <h3>Languages</h3>
+              <ul><li>English</li><li>Filipino</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <footer class="footer">
-    <div class="wrap">
-      <p>© <span id="year">2026</span> Joseph Elton P. Estilo · Imus, Cavite, Philippines</p>
-      <a href="#top" class="pixel">▲ BACK TO TOP</a>
-    </div>
-  </footer>
+      <!-- ============ CHAPTER V: TRAINING GROUNDS ============ -->
+      <section id="education" class="chapter" data-kanji="学">
+        <div class="wrap">
+          <header class="ch-head">
+            <p class="ch-num" lang="ja">第五章 <span>· Chapter V</span></p>
+            <h2>Training <em>Grounds</em></h2>
+            <svg class="ch-stroke" viewBox="0 0 340 22" aria-hidden="true"><path pathLength="1" d="M4 9 C90 15 150 5 220 9 S310 13 336 8"/></svg>
+          </header>
+          <div class="grounds">
+            <article class="ground reveal">
+              <p class="when">2023 – 2027 (expected)</p>
+              <h3>University of Perpetual Help System DALTA – Las Piñas</h3>
+              <p>BS Information Technology, major in Game Development</p>
+              <p class="meta">College of Computer Studies · 4th year · OJT requirement: 480 hours</p>
+            </article>
+            <article class="ground reveal">
+              <p class="when">2017 – 2023</p>
+              <h3>University of Perpetual Help System DALTA – Molino</h3>
+              <p>Junior and Senior High School</p>
+              <p class="meta">STEM strand</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FINAL CHAPTER: LETTER ============ -->
+      <section id="contact" class="chapter chapter-final" data-kanji="文">
+        <div class="wrap letter">
+          <div>
+            <header class="ch-head">
+              <p class="ch-num" lang="ja">終章 <span>· Final Chapter</span></p>
+              <h2>Send a <em>Letter</em></h2>
+              <svg class="ch-stroke" viewBox="0 0 340 22" aria-hidden="true"><path pathLength="1" d="M4 12 C60 6 150 6 210 9 S300 15 336 7"/></svg>
+            </header>
+            <p class="letter-lede reveal">I'm looking for an OJT placement as a <em>game developer</em> or <em>programmer intern</em>. Send me a letter and I'll reply.</p>
+            <a class="btn btn-lg reveal" href="assets/files/Joseph-Estilo-Resume.pdf" download>Download résumé</a>
+          </div>
+          <ul class="contact-rows reveal">
+            <li><a href="mailto:estilojoseph@gmail.com"><span class="cr-label">Mail</span><span class="cr-val">estilojoseph@<wbr>gmail.com</span><span class="cr-arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="mailto:josephelton.estilo@perpetual.edu.ph"><span class="cr-label">School</span><span class="cr-val">josephelton.estilo@<wbr>perpetual.edu.ph</span><span class="cr-arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="https://www.linkedin.com/in/joseph-estilo-03aa2a288/" target="_blank" rel="noopener"><span class="cr-label">LinkedIn</span><span class="cr-val">joseph-estilo</span><span class="cr-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/sephhsephh" target="_blank" rel="noopener"><span class="cr-label">GitHub</span><span class="cr-val">sephhsephh</span><span class="cr-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span class="seal" lang="ja" aria-hidden="true">終</span>
+        <p>© <span id="year">2026</span> Joseph Elton P. Estilo · Imus, Cavite, Philippines</p>
+        <a href="#title" class="back">Return to title <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- OPTIONS -->
+  <dialog id="options" class="options" aria-labelledby="optTitle">
+    <form method="dialog">
+      <div class="opt-head"><span class="seal" lang="ja" aria-hidden="true">設</span><h2 id="optTitle">Options</h2></div>
+      <label class="opt-row"><span>Monochrome film<small>Black-and-white with film grain.</small></span><input type="checkbox" id="optMono"></label>
+      <label class="opt-row"><span>Weather<small>Falling snow and leaves on the title screen.</small></span><input type="checkbox" id="optWeather"></label>
+      <label class="opt-row"><span>Motion &amp; transitions<small>Sword-cut transitions, wind and animations.</small></span><input type="checkbox" id="optMotion"></label>
+      <div class="opt-foot"><button class="btn" value="close">Return</button></div>
+    </form>
+  </dialog>
 
   <script src="main.js"></script>
 </body>
