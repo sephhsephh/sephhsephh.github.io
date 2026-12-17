@@ -178,7 +178,7 @@
             <p class="ch-lede">A game that made it to the stage of PGDX 2026.</p>
           </header>
 
-          <article class="legend">
+          <article class="legend has-more">
             <!-- To use a real image: replace this div with <img class="legend-img" src="assets/img/panglaw.jpg" alt="Panglaw screenshot"> and keep the stamp -->
             <div class="legend-art ph" data-glyph="哀" role="img" aria-label="Panglaw artwork placeholder">
               <span class="stamp" aria-hidden="true">PGDX<br>2026</span>
@@ -189,6 +189,7 @@
               <p class="meta">Unity · C# · Programmer · 5-person team (2 developers, 3 creatives)</p>
               <p>A 2D story-driven psychological platformer. I was one of the two developers on the team and handled the game's programming. Panglaw was featured at PGDX 2026.</p>
               <ul class="tags"><li>Unity</li><li>C#</li><li>2D Platformer</li><li>Narrative</li></ul>
+              <button type="button" class="link more-btn" data-project="panglaw" aria-label="More about Panglaw">View details <span aria-hidden="true">→</span></button>
             </div>
           </article>
         </div>
@@ -205,7 +206,7 @@
           </header>
 
           <div class="chronicles">
-            <article class="card reveal">
+            <article class="card reveal has-more">
               <div class="card-art">
                 <span class="card-no" lang="ja">壱</span>
                 <img src="assets/img/alamat-defense.jpg" alt="Alamat Defense: a unit's upgrade panel during a match on Apolaki's Sun Terraces" loading="lazy">
@@ -215,10 +216,13 @@
                 <p class="meta">Roblox · Luau · Capstone project</p>
                 <p>A tower defense game inspired by Philippine mythology. It has separate lobby and match places, unit summoning, upgrades and stage progression.</p>
                 <ul class="tags"><li>Roblox Studio</li><li>Luau</li><li>Tower Defense</li></ul>
+                <div class="card-links">
+                  <button type="button" class="link more-btn" data-project="alamat-defense" aria-label="More about Alamat Defense">View details <span aria-hidden="true">→</span></button>
+                </div>
               </div>
             </article>
 
-            <article class="card reveal">
+            <article class="card reveal has-more">
               <div class="card-art">
                 <span class="card-no" lang="ja">弐</span>
                 <!-- Replace with <img src="assets/img/pets-have-jobs.jpg" alt="..."> -->
@@ -229,11 +233,14 @@
                 <p class="meta">Roblox · Luau · Blender</p>
                 <p>A multiplayer office tycoon game for 8 players, built on 35 server services and 43 client controllers. The 3D pets and props are generated with Blender Python scripts.</p>
                 <ul class="tags"><li>Luau</li><li>Blender</li><li>Tycoon</li></ul>
-                <a class="link" href="https://www.roblox.com/games/95588776488361/Pets-Have-Jobs" target="_blank" rel="noopener">Play on Roblox <span aria-hidden="true">→</span></a>
+                <div class="card-links">
+                  <button type="button" class="link more-btn" data-project="pets-have-jobs" aria-label="More about Pets Have Jobs?!">View details <span aria-hidden="true">→</span></button>
+                  <a class="link" href="https://www.roblox.com/games/95588776488361/Pets-Have-Jobs" target="_blank" rel="noopener">Play on Roblox <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
 
-            <article class="card reveal">
+            <article class="card reveal has-more">
               <div class="card-art">
                 <span class="card-no" lang="ja">参</span>
                 <div class="ph" data-glyph="多" role="img" aria-label="Pluriox placeholder"></div>
@@ -243,21 +250,27 @@
                 <p class="meta">C# · WPF · .NET 10</p>
                 <p>A Windows desktop app that runs several Roblox clients at once, each on its own account, with auto-reconnect, per-game join actions and window tiling.</p>
                 <ul class="tags"><li>C#</li><li>WPF</li><li>Desktop</li></ul>
-                <a class="link" href="https://github.com/sephhsephh/pluriox" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+                <div class="card-links">
+                  <button type="button" class="link more-btn" data-project="pluriox" aria-label="More about Pluriox">View details <span aria-hidden="true">→</span></button>
+                  <a class="link" href="https://github.com/sephhsephh/pluriox" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
 
-            <article class="card reveal">
+            <article class="card reveal has-more">
               <div class="card-art">
                 <span class="card-no" lang="ja">肆</span>
                 <div class="ph" data-glyph="光" role="img" aria-label="LuminaAI placeholder"></div>
               </div>
               <div class="card-body">
                 <h3>LuminaAI</h3>
-                <p class="meta">HTML · CSS · JavaScript · Next.js · HCI final project</p>
-                <p>An AI chat web app, made of a landing site and a separate Next.js/TypeScript API deployed on Vercel.</p>
-                <ul class="tags"><li>Web</li><li>Next.js</li><li>TypeScript</li></ul>
-                <a class="link" href="https://github.com/sephhsephh/LuminaAI" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+                <p class="meta">HTML · CSS · JavaScript · HCI final project</p>
+                <p>An AI chat web app: a landing site, plus a chat page that sends prompts to an API endpoint on Vercel.</p>
+                <ul class="tags"><li>Web</li><li>JavaScript</li><li>UI Design</li></ul>
+                <div class="card-links">
+                  <button type="button" class="link more-btn" data-project="luminaai" aria-label="More about LuminaAI">View details <span aria-hidden="true">→</span></button>
+                  <a class="link" href="https://github.com/sephhsephh/LuminaAI" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
           </div>
@@ -417,6 +430,32 @@
     </form>
   </dialog>
 
+  <!-- PROJECT DETAILS (content lives in projects.js) -->
+  <dialog id="project" class="project" aria-labelledby="pjTitle">
+    <div class="pj-edge" aria-hidden="true"></div>
+    <div class="pj-scroll">
+      <header class="pj-head">
+        <span class="pj-kanji" lang="ja" aria-hidden="true"></span>
+        <div>
+          <p class="pj-meta"></p>
+          <h2 id="pjTitle" tabindex="-1"></h2>
+        </div>
+        <button type="button" class="pj-close" aria-label="Close project details">×</button>
+      </header>
+      <div class="pj-gallery">
+        <div class="pj-stage"></div>
+        <p class="pj-cap" aria-live="polite"></p>
+        <div class="pj-thumbs"></div>
+      </div>
+      <div class="pj-body"></div>
+      <nav class="pj-nav" aria-label="Other projects">
+        <button type="button" class="pj-prev"><small>← Previous</small><b></b></button>
+        <button type="button" class="pj-next"><small>Next →</small><b></b></button>
+      </nav>
+    </div>
+  </dialog>
+
   <script src="main.js"></script>
+  <script src="projects.js"></script>
 </body>
 </html>
