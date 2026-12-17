@@ -24,6 +24,16 @@
       ],
       tags: ['Roblox Studio', 'Luau', 'Blender', 'Tower Defense'], links: [],
       media: [
+        { video: 'assets/video/alamat-trailer.mp4', poster: 'assets/img/alamat-trailer-poster.jpg', alt: 'Alamat Defense trailer', caption: 'Official trailer' },
+        { src: 'assets/img/alamat-hero-eclipse.jpg', alt: 'Mayari, Apolaki and Aman Sinaya standing before the giant serpent Bakunawa, whose head covers the sun', caption: 'Bakunawa, the moon-eating serpent, rises behind Mayari, Apolaki and Aman Sinaya' },
+        { src: 'assets/img/alamat-sun-terraces.jpg', alt: 'A jungle island floating above red clouds at sunset', caption: 'Stage 1: Apolaki\'s Sun Terraces' },
+        { src: 'assets/img/alamat-bakunawa-cove.jpg', alt: 'A pirate cove at sunset with docks, ships, a village and a skull-shaped mountain', caption: 'Stage 2: Bakunawa Cove' },
+        { src: 'assets/img/alamat-lobby-night.jpg', alt: 'The lobby city at night, with a domed temple, waterfalls and a long bridge over the sea', caption: 'The lobby after dark' },
+        { src: 'assets/img/alamat-bakunawa.jpg', alt: 'Bakunawa looking down, its head ringed by the sun', caption: 'Bakunawa, eclipsed' },
+        { src: 'assets/img/alamat-lobby-day.jpg', alt: 'The lobby city by day, with cherry trees, a domed temple and cliffs', caption: 'The lobby by day' },
+        { src: 'assets/img/alamat-plaza-night.jpg', alt: 'The temple plaza at night with floating crystals', caption: 'Temple plaza' },
+        { src: 'assets/img/alamat-lobby-gate.jpg', alt: 'A golden sun gate above a patterned spawn plaza', caption: 'The sun gate, where players arrive' },
+        { src: 'assets/img/alamat-sun-terraces-2.jpg', alt: 'The Sun Terraces island from the side, with a glowing red enemy rift', caption: 'The enemy rift on the Sun Terraces' },
         { src: 'assets/img/alamat-defense.jpg', alt: 'Bakunawa unit selected, showing its stats and upgrade panel during a match', caption: 'Upgrading Bakunawa on Apolaki\'s Sun Terraces' },
         { src: 'assets/img/alamat-defense-2.jpg', alt: 'Placing a unit, with its range ring drawn on the ground', caption: 'Placing a unit, with its range shown on the ground' },
         { src: 'assets/img/alamat-defense-3.jpg', alt: 'Bulalakaw unit selected, with a gold frame around its stats panel', caption: 'Panel frames change with a unit\'s rarity' },
@@ -79,10 +89,55 @@
   const fromHash = () => find((location.hash.match(/^#project-(.+)$/) || [])[1]);
   let current = -1, shot = 0, opener = null;
 
+  /* ---------- sound: off until the visitor turns it on, then remembered ---------- */
+  let soundOn = false;
+  try { soundOn = localStorage.getItem('je-sound') === '1'; } catch (e) { /* ignore */ }
+  const soundUI = [];
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  function paintSound() {
+    soundUI.forEach(({ btn, video }) => {
+      if (video.muted === soundOn) video.muted = !soundOn;
+      btn.classList.toggle('is-on', soundOn);
+      btn.lastChild.textContent = soundOn ? 'Mute' : 'Turn on sound';
+    });
+  }
+  function setSound(on) {
+    soundOn = on;
+    try { localStorage.setItem('je-sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
+    paintSound();
+  }
+  function soundButton(video) {
+    const btn = el('button', 'snd');
+    btn.type = 'button';
+    btn.innerHTML = `${ICON}<span></span>`;
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setSound(!soundOn); if (video.paused) play(video); });
+    video.volume = 0.8;
+    soundUI.push({ btn, video });
+    paintSound();
+    return btn;
+  }
+  // Browsers refuse to start a video with sound until the visitor has clicked the page: fall back to muted.
+  function play(video) {
+    video.muted = !soundOn;
+    return video.play().catch((err) => {
+      if (err.name !== 'NotAllowedError' || video.muted) return;
+      video.muted = true;
+      const ui = soundUI.find((u) => u.video === video);
+      if (ui) { ui.btn.classList.remove('is-on'); ui.btn.lastChild.textContent = 'Turn on sound'; soundOn = false; }
+      video.play().catch(() => {});
+    });
+  }
+  const calm = () => root.classList.contains('still');
+  function clearStage() {
+    const v = stage.querySelector('video');
+    if (v) { v.pause(); const k = soundUI.findIndex((u) => u.video === v); if (k >= 0) soundUI.splice(k, 1); }
+    stage.replaceChildren();
+  }
+
   /* ---------- gallery ---------- */
   function showMedia(i) {
     const p = PROJECTS[current], list = p.media;
-    stage.replaceChildren();
+    clearStage();
     stage.classList.toggle('empty', !list.length);
     if (!list.length) {
       const ph = el('div', 'ph');
@@ -108,11 +163,14 @@
       if (m.poster) node.poster = m.poster;
       node.setAttribute('aria-label', m.alt || `${p.title} video`);
       node.src = m.video;
+      // the player's own mute button and ours stay in step
+      node.addEventListener('volumechange', () => { if (node.isConnected && node.muted === soundOn) setSound(!node.muted); });
     } else {
       node = el('img');
       node.alt = m.alt || ''; node.src = m.src;
     }
     stage.append(node);
+    if (m.video) { stage.append(soundButton(node)); if (!calm()) play(node); }
     if (list.length > 1) {
       [['prev', '‹', 'Previous', -1], ['next', '›', 'Next', 1]].forEach(([c, s, label, d]) => {
         const b = el('button', `pj-arrow ${c}`, s);
@@ -178,6 +236,7 @@
 
   /* ---------- open, close, address bar ---------- */
   function open(i) {
+    document.dispatchEvent(new Event('pj-open'));
     render(i);
     if (!dlg.open) { root.classList.add('pj-on'); dlg.showModal(); }
     $('#pjTitle').focus({ preventScroll: true });
@@ -203,7 +262,7 @@
   });
   dlg.addEventListener('close', () => {
     root.classList.remove('pj-on');
-    stage.replaceChildren(); // stops any playing video
+    clearStage(); // stops any playing video
     if (fromHash() >= 0) {
       if (history.state && history.state.pj) history.back();
       else history.replaceState(null, '', '#projects');
@@ -217,5 +276,45 @@
     if (i >= 0) open(i);
     else if (dlg.open) dlg.close();
   });
+
+  /* ---------- card trailers: play on hover or keyboard focus, or when on screen on touch devices ---------- */
+  const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const saver = navigator.connection && navigator.connection.saveData;
+  document.querySelectorAll('.card-art[data-clip]').forEach((art) => {
+    const card = art.closest('.card');
+    const v = el('video', 'card-clip');
+    v.loop = true; v.playsInline = true; v.preload = 'none'; v.muted = true;
+    v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+    const btn = soundButton(v);
+    art.append(v);
+    card.append(btn);
+    let timer = 0, wanted = false;
+    const start = () => {
+      if (calm() || dlg.open) return;
+      wanted = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!v.src) v.src = art.dataset.clip;
+        play(v).then(() => { if (wanted && !v.paused) card.classList.add('playing'); });
+      }, 120);
+    };
+    const stop = () => {
+      wanted = false;
+      clearTimeout(timer);
+      card.classList.remove('playing');
+      v.pause();
+      if (v.readyState) v.currentTime = 0;
+    };
+    card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
+    card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
+    card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) start(); });
+    card.addEventListener('focusout', (e) => { if (!card.contains(e.relatedTarget) && !card.matches(':hover')) stop(); });
+    if (!hoverable.matches && !saver) {
+      new IntersectionObserver(([en]) => (en.intersectionRatio > 0.7 ? start() : stop()), { threshold: [0, 0.7] }).observe(art);
+    }
+    document.addEventListener('pj-open', stop);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  });
+
   if (fromHash() >= 0) open(fromHash());
 })();
