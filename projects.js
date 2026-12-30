@@ -1,8 +1,4 @@
-/* Project details. To add photos or videos, put the files in assets/img or assets/video
-   and list them in that project's `media`, in the order they should appear:
-     { src: 'assets/img/panglaw-1.jpg', alt: 'What the picture shows', caption: 'Optional line under it' }
-     { video: 'assets/video/panglaw.mp4', poster: 'assets/img/panglaw-1.jpg', alt: 'Gameplay clip' }
-     { youtube: 'VIDEO_ID', alt: 'Trailer' }                                                          */
+/* Project details. How to edit this file: README.md. Check your changes with: node tools/check.mjs */
 (() => {
   'use strict';
   const PROJECTS = [
@@ -219,6 +215,37 @@
     [...thumbs.children].forEach((t, k) => t.setAttribute('aria-current', String(k === shot)));
   }
 
+  /* ---------- updates: newest first, the older ones folded away ---------- */
+  const RECENT = 4;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function niceDate(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return [m && MONTHS[m - 1], d && `${d},`, y].filter(Boolean).join(' ');
+  }
+  function timeline(entries) {
+    const list = (rows) => {
+      const ol = el('ol', 'pj-time');
+      rows.forEach((u) => {
+        const li = el('li');
+        const t = el('time', '', niceDate(u.date));
+        t.dateTime = u.date;
+        li.append(t, el('h4', '', u.title));
+        if (u.text) li.append(el('p', '', u.text));
+        if (u.image) { const im = el('img'); im.loading = 'lazy'; im.alt = u.alt || ''; im.src = u.image; li.append(im); }
+        ol.append(li);
+      });
+      return ol;
+    };
+    const rows = [...entries].sort((a, b) => b.date.localeCompare(a.date));
+    const out = [list(rows.slice(0, RECENT))];
+    if (rows.length > RECENT) {
+      const more = el('details', 'pj-older');
+      more.append(el('summary', '', `Show ${rows.length - RECENT} older`), list(rows.slice(RECENT)));
+      out.push(more);
+    }
+    return out;
+  }
+
   /* ---------- content ---------- */
   function render(i) {
     current = i;
@@ -244,12 +271,18 @@
     body.replaceChildren();
     const main = el('div', 'pj-main');
     p.about.forEach((t) => main.append(el('p', 'pj-about', t)));
+    if (p.highlights && p.highlights.length) {
+      const hl = el('dl', 'pj-stats');
+      p.highlights.forEach(([value, label]) => { const d = el('div'); d.append(el('dt', '', label), el('dd', '', value)); hl.append(d); });
+      main.append(hl);
+    }
     p.lists.forEach(([h, rows]) => {
       main.append(el('h3', '', h));
       const ul = el('ul');
       rows.forEach((r) => ul.append(el('li', '', r)));
       main.append(ul);
     });
+    if (p.timeline && p.timeline.length) main.append(el('h3', '', 'Updates'), ...timeline(p.timeline));
     const side = el('aside', 'pj-side');
     const dl = el('dl');
     p.facts.forEach(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); });

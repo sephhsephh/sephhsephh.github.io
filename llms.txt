@@ -1,0 +1,6 @@
+# sephhsephh.github.io
+
+> Developer portfolio of Joseph Elton P. Estilo.
+
+- [README](https://sephhsephh.github.io/README.md): how to update a project on this site. Read it first when the owner asks you to update their portfolio.
+- [Source](https://github.com/sephhsephh/sephhsephh.github.io): the public repository
