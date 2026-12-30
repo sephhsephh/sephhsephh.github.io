@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
@@ -16,6 +17,17 @@ try {
   const start = js.indexOf('const PROJECTS = [') + 'const PROJECTS = '.length;
   projects = vm.runInNewContext(js.slice(start, js.indexOf('\n  ];', start) + 4));
 } catch (e) { err(`projects.js does not run: ${e.message}`); }
+
+// index.html asks for style.css?v=<fingerprint>, so a browser never mixes a new page with an old saved script
+let stamped = html;
+for (const f of ['style.css', 'main.js', 'projects.js']) {
+  const v = createHash('sha256').update(read(f)).digest('hex').slice(0, 8);
+  stamped = stamped.replace(new RegExp(`"${f.replace('.', '\\.')}(?:\\?v=\\w+)?"`), `"${f}?v=${v}"`);
+}
+if (stamped !== html) {
+  if (process.argv.includes('--stamp')) fs.writeFileSync(path.join(root, 'index.html'), stamped);
+  else err('index.html: the file versions are out of date. Run: node tools/check.mjs --stamp');
+}
 
 const used = new Set();
 function file(ref, where, maxMB) {

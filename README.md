@@ -28,10 +28,10 @@ If your project isn't listed, see [Adding a new project](#adding-a-new-project).
    No terminal or push access? Write the finished `projects.js` entry, list the files that go with it, and give both to the owner.
 2. **Compare** the project's entry in `projects.js` with the project as it is now: its changelog, commits, docs, trailers and screenshots. Look for new features, numbers that are out of date, and better media.
 3. **Edit** that one entry, and the project's card in `index.html` if the card changed too.
-4. **Check** it with `node tools/check.mjs`, and fix every `ERROR`.
+4. **Check** it with `node tools/check.mjs --stamp`, and fix every `ERROR`. `--stamp` also updates the `?v=` file versions in `index.html`, so visitors never get the new page with an old saved script.
 5. **Preview** it: run `python -m http.server 8765` in the folder, then open `http://localhost:8765/#project-<id>` on a desktop size and a phone size.
 6. **Show the owner** what changed, with screenshots if you can, and ask if you may push.
-7. **After they say yes**, commit, run `git pull --rebase`, run the check again, and push to `gh-pages`. It is live in a minute or two. Open the live page and confirm it.
+7. **After they say yes**, commit, run `git pull --rebase`, run the check with `--stamp` again (commit `index.html` if it changed), and push to `gh-pages`. It is live in a minute or two. Open the live page and confirm it.
 
 ### Rules
 
