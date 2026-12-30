@@ -15,6 +15,7 @@ You already know the project, so do the work without asking them to explain it. 
 | Pets Have Jobs?! | `pets-have-jobs` |
 | Pluriox | `pluriox` |
 | LuminaAI | `luminaai` |
+| Nine Worlds Below | `nine-worlds-below` |
 
 If your project isn't listed, see [Adding a new project](#adding-a-new-project). If you can't tell which project they mean, ask.
 
