@@ -614,3 +614,43 @@
   resize();
   refresh();
 })();
+
+/* ---------------- certificates: open in place; without script the link opens the picture ---------------- */
+(() => {
+  const view = document.querySelector('.cert-view');
+  if (!view || !view.showModal) return;
+  const img = view.querySelector('img');
+  document.querySelectorAll('.cert').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    img.src = a.href;
+    img.alt = a.querySelector('img').alt;
+    view.querySelector('p').textContent = `${a.dataset.title} · ${a.querySelector('.cert-d').textContent}`;
+    view.showModal();
+  }));
+  view.addEventListener('click', (e) => { if (e.target === view || e.target.closest('button')) view.close(); });
+})();
+
+/* ---------------- certificates: first two of each group, the rest behind a button ---------------- */
+document.querySelectorAll('.certs').forEach((list) => {
+  const extra = [...list.querySelectorAll('.cert')].slice(2).map((a) => a.parentElement);
+  if (!extra.length) return;
+  const li = document.createElement('li');
+  const btn = document.createElement('button');
+  li.className = 'certs-more';
+  btn.type = 'button';
+  const show = (open) => {
+    extra.forEach((el) => { el.hidden = !open; });
+    btn.textContent = open ? 'See less' : `See more (${extra.length})`;
+    btn.setAttribute('aria-expanded', open);
+  };
+  btn.addEventListener('click', () => {
+    const open = extra[0].hidden;
+    show(open);
+    if (open) extra[0].querySelector('a').focus({ preventScroll: true });
+    else btn.scrollIntoView({ block: 'nearest' });
+  });
+  show(false);
+  li.append(btn);
+  list.append(li);
+});
