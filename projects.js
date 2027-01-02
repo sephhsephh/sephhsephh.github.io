@@ -4,11 +4,21 @@
   const PROJECTS = [
     {
       id: 'panglaw', glyph: '哀', title: 'Panglaw', meta: 'Featured at PGDX 2026',
-      facts: [['Role', 'Programmer'], ['Team', '5 people: 2 developers, 3 creatives'], ['Built with', 'Unity, C#'], ['Genre', '2D psychological platformer']],
-      about: ['Panglaw is a 2D story-driven psychological platformer made in Unity by a team of five. It was featured at PGDX 2026.',
+      facts: [['Role', 'Programmer'], ['Team', 'Alt+F4, 5 people: 2 developers, 3 creatives'], ['Built with', 'Unity, C#'], ['Genre', '2D psychological platformer']],
+      about: ['Panglaw is a 2D story-driven psychological platformer made in Unity by Alt+F4, a team of five. It was featured at the Philippine GameDev Expo (PGDX) 2026, at booth 152 in Indie Game Stars.',
         'I was one of the two developers and handled the game\'s programming in C#, working alongside three creatives.'],
       lists: [],
-      tags: ['Unity', 'C#', '2D Platformer', 'Narrative'], links: [], media: [],
+      tags: ['Unity', 'C#', '2D Platformer', 'Narrative'], links: [],
+      media: [
+        { src: 'assets/img/panglaw-title-screen.jpg', alt: 'The Panglaw title screen on a TV and a laptop at the PGDX booth', caption: 'The game on show at our PGDX 2026 booth' },
+        { video: 'assets/video/panglaw-pgdx-gameplay.mp4', poster: 'assets/img/panglaw-pgdx-gameplay.jpg', alt: 'Panglaw running on the booth TV and laptop', caption: 'In the game, on the booth TV' },
+        { src: 'assets/img/panglaw-poster.jpg', alt: 'Panglaw poster: a young man held by shadowy hands, with eyes all around him and a red door behind', caption: 'Official poster' },
+        { src: 'assets/img/panglaw-team-booth.jpg', alt: 'Six people smiling in front of the Panglaw booth', caption: 'At the Panglaw booth, PGDX 2026' },
+        { src: 'assets/img/panglaw-pgdx-group.jpg', alt: 'A group photo in front of the Panglaw booth', caption: 'Group photo at PGDX 2026' },
+        { src: 'assets/img/panglaw-pgdx-booth.jpg', alt: 'The Panglaw banner above the booth table', caption: 'Booth 152, Indie Game Stars' },
+        { video: 'assets/video/panglaw-pgdx-title.mp4', poster: 'assets/img/panglaw-pgdx-title.jpg', alt: 'The Panglaw title screen on the booth TV', caption: 'The title screen at the booth' },
+        { src: 'assets/img/panglaw-pgdx-banner.jpg', alt: 'PGDX 2026 Indie Game Stars banner for Panglaw, developed by Alt+F4', caption: 'Our official PGDX banner' },
+      ],
     },
     {
       id: 'nine-worlds-below', glyph: '門', title: 'Nine Worlds Below', meta: 'Coming soon to Roblox',
@@ -90,7 +100,12 @@
         ['Under the hood', ['Nothing is injected into Roblox and no Roblox program files are changed', 'Uses standard Windows APIs for process priority, efficiency mode, CPU affinity and muting', 'Live CPU and RAM readings for each running client']],
       ],
       tags: ['C#', 'WPF', '.NET 10', 'Windows API'],
-      links: [['View on GitHub', 'https://github.com/sephhsephh/pluriox']], media: [],
+      links: [['View on GitHub', 'https://github.com/sephhsephh/pluriox']], media: [
+        { src: 'assets/img/pluriox-home.jpg', alt: 'The Pluriox home screen with running clients and memory use', caption: 'Home: launch every account and see what each client uses' },
+        { src: 'assets/img/pluriox-performance.jpg', alt: 'The Performance screen with PC details and optimization modes', caption: 'Performance: suggests how many clients the PC can handle' },
+        { src: 'assets/img/pluriox-options.jpg', alt: 'Advanced options for frame rate, graphics, CPU and memory', caption: 'Advanced options for lighter background clients' },
+        { src: 'assets/img/pluriox-accounts.jpg', alt: 'The Accounts screen with a Play button for each account', caption: 'Accounts: each one has its own browser profile' },
+      ],
     },
     {
       id: 'luminaai', glyph: '光', title: 'LuminaAI', meta: 'HCI final project',
@@ -100,7 +115,9 @@
         ['What I built', ['Landing site with features, pricing, reviews and contact sections', 'Navigation that hides as you scroll down, and a sidebar menu for small screens', 'Chat page that sends each prompt to an API endpoint on Vercel', 'Loading dots while waiting, then replies that type themselves out']],
       ],
       tags: ['HTML', 'CSS', 'JavaScript', 'UI Design'],
-      links: [['Landing site code', 'https://github.com/sephhsephh/LuminaAI'], ['Chat page code', 'https://github.com/sephhsephh/LuminaAI_CHAT']], media: [],
+      links: [['Landing site code', 'https://github.com/sephhsephh/LuminaAI'], ['Chat page code', 'https://github.com/sephhsephh/LuminaAI_CHAT']], media: [
+        { src: 'assets/img/luminaai-home.jpg', alt: 'The LuminaAI home page, with a white robot beside the headline', caption: 'The landing page' },
+      ],
     },
   ];
 
